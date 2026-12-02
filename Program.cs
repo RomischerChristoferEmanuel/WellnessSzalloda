@@ -9,3 +9,16 @@ foreach(Foglalas aktualis in adatok)
 {
     Console.WriteLine(aktualis);
 }
+
+Console.WriteLine("\nÖsszesített statisztika:");
+int telj = adatok.Sum(x => x.FizetendoOsszeg());
+Console.WriteLine($"Szálloda teljes bevétele: {telj} Ft");
+int mini = adatok.Min(x => x.EjszakakSzama);
+int maxi = adatok.Max(x => x.EjszakakSzama);
+Console.WriteLine($"Legrövidebb tartózkodás: {mini} éjszaka, leghosszabb tartózkodás: {maxi} éjszaka");
+double avg = adatok.Average(x => x.EjszakakSzama);
+Console.WriteLine($"Átlagos tartózkodási idő: {avg:F1} éjszaka");
+Foglalas leg = adatok.MaxBy(x => x.FizetendoOsszeg());
+Console.WriteLine($"Legtöbbet fizető vendég: {leg.VendegNev} ({leg.FizetendoOsszeg()} Ft)");
+int well = adatok.Count(x => x.WellenessCsomag == true);
+Console.WriteLine($"Wellness csomagos foglalások száma: {well} db");

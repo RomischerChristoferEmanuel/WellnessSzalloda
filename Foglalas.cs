@@ -26,6 +26,7 @@ namespace WellnessSzalloda
         public int FizetendoOsszeg()
         {
             int szobasz = 0;
+            int wellnessnelkul = 0;
             if (SzobaTipus == "STANDARD")
             {
                 szobasz = 22000 * EjszakakSzama;
@@ -36,7 +37,11 @@ namespace WellnessSzalloda
             }
             if (WellenessCsomag == true)
             {
-                szobasz += 4500 * (EjszakakSzama + VendegekSzama);
+                szobasz += 4500 * (EjszakakSzama * VendegekSzama);
+            }
+            else if(WellenessCsomag == false)
+            {
+                wellnessnelkul = szobasz;
             }
             double vegossz = 0;
             if (EjszakakSzama >= 5)
