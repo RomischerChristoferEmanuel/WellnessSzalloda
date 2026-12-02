@@ -1,4 +1,5 @@
-﻿using WellnessSzalloda;
+﻿using System.Diagnostics.CodeAnalysis;
+using WellnessSzalloda;
 List<Foglalas>adatok=new List<Foglalas>();
 Console.WriteLine("Rögzített szállodai foglalások:");
 foreach(string sor in File.ReadAllLines("foglalasok.txt").Skip(1))
@@ -22,3 +23,21 @@ Foglalas leg = adatok.MaxBy(x => x.FizetendoOsszeg());
 Console.WriteLine($"Legtöbbet fizető vendég: {leg.VendegNev} ({leg.FizetendoOsszeg()} Ft)");
 int well = adatok.Count(x => x.WellenessCsomag == true);
 Console.WriteLine($"Wellness csomagos foglalások száma: {well} db");
+Console.WriteLine("\nLAKOSZTALY foglalások:");
+var fog = adatok.Where(x => x.SzobaTipus == "LAKOSZTALY");
+foreach(Foglalas sz in fog)
+{
+    Console.WriteLine($"{sz.VendegNev} ({sz.EjszakakSzama} éjszaka)");
+}
+
+Console.WriteLine("\nEldöntés:");
+int nagy = adatok.Count(x => x.FizetendoOsszeg() >= 200000);
+if (nagy > 0)
+{
+    Console.WriteLine($"Volt 200 000 Ft feletti foglalás: Igen");
+
+}
+else
+{
+    Console.WriteLine($"Volt 200 000 Ft feletti foglalás: Nem");
+}
