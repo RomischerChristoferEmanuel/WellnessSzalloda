@@ -1,4 +1,6 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection.Emit;
 using WellnessSzalloda;
 List<Foglalas>adatok=new List<Foglalas>();
 Console.WriteLine("Rögzített szállodai foglalások:");
@@ -41,3 +43,4 @@ else
 {
     Console.WriteLine($"Volt 200 000 Ft feletti foglalás: Nem");
 }
+Console.WriteLine($"Volt 200 000 Ft feletti foglalás: {(adatok.Max(a=>a.FizetendoOsszeg()>=200000) ? "igen" : "nem" )}");
