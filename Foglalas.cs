@@ -43,6 +43,10 @@ namespace WellnessSzalloda
             {
                vegossz=szobasz * 0.90;
             }
+            else
+            {
+                vegossz = szobasz;
+            }
             
             return (int)vegossz;
         }
